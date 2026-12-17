@@ -1,0 +1,37 @@
+name: CMPE PUPVMS - Python Validation
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+  pull_request:
+    branches:
+      - main
+      - master
+
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate CMPE PUPVMS
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python Syntax
+        run: python -m py_compile "CMPE PUPVMS.py"
+
+      - name: Verify Tkinter Availability
+        run: python -c "import tkinter; print('Tkinter is available.')"
+
+      - name: Verify SQLite3 Availability
+        run: python -c "import sqlite3; print('SQLite3 is available.')"
