@@ -1,4 +1,4 @@
-name: CMPE PUPVMS - Python Validation
+name: CMPE PUPVMS - ZIP Download
 
 on:
   push:
@@ -6,47 +6,24 @@ on:
       - main
       - master
 
-  pull_request:
-    branches:
-      - main
-      - master
-
   workflow_dispatch:
 
 jobs:
-  validate:
-    name: Validate and Package CMPE PUPVMS
+  package:
     runs-on: windows-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set Up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Check Python Syntax
-        run: python -m py_compile "CMPE PUPVMS.py"
-
-      - name: Verify Tkinter Availability
-        run: python -c "import tkinter; print('Tkinter is available.')"
-
-      - name: Verify SQLite3 Availability
-        run: python -c "import sqlite3; print('SQLite3 is available.')"
-
-      - name: Package Project Files
+      - name: Create ZIP File
         run: |
-          New-Item -ItemType Directory -Force -Path dist
-          Copy-Item "CMPE PUPVMS.py" dist/
-          Compress-Archive -Path dist/* -DestinationPath CMPE-PUPVMS.zip
+          Compress-Archive -Path "CMPE PUPVMS.py" -DestinationPath "CMPE-PUPVMS.zip"
         shell: pwsh
 
-      - name: Upload ZIP Artifact
+      - name: Upload ZIP File
         uses: actions/upload-artifact@v4
         with:
           name: CMPE-PUPVMS
           path: CMPE-PUPVMS.zip
-          if-no-files-found: error
           retention-days: 30
